@@ -1,0 +1,6827 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.Agent": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object (arrays aligned by index). Absent when\nnothing is left over.",
+          "type": "object"
+        },
+        "feedback_count": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "string"
+        },
+        "is_carrier": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "rating": {
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.Alliance": {
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.AutosuggestResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras holds, under skipped_results, the upstream rows that carry no\nGeoId and so cannot be used as an entity id. Absent when none were left\nout.",
+          "type": "object"
+        },
+        "locale": {
+          "type": "string"
+        },
+        "market": {
+          "type": "string"
+        },
+        "places": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.Place"
+          },
+          "type": "array"
+        },
+        "query": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.CalendarDay": {
+      "properties": {
+        "date": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object (arrays aligned by index). Absent when\nnothing is left over.",
+          "type": "object"
+        },
+        "group": {
+          "type": "string"
+        },
+        "price": {
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.CalendarMonth": {
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object (arrays aligned by index). Absent when\nnothing is left over.",
+          "type": "object"
+        },
+        "month": {
+          "type": "string"
+        },
+        "price": {
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.CarHireAirportDealsResponse": {
+      "properties": {
+        "airport_code": {
+          "type": "string"
+        },
+        "cheapest_months": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.CarHireMonth"
+          },
+          "type": "array"
+        },
+        "components": {
+          "type": "object"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "deals": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.CarHireDeal"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries the parts of the page's window.__HYDRATE payload that\ncomponents does not hold: under hydrate, every item with its name and\nprops and every component with its name and componentConfigName (the key\nit has under components, suffixed when the page repeats it). A component\nwith no config name or no props is returned whole there. Absent when the\npage has no such envelope.",
+          "type": "object"
+        },
+        "fast_facts": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.CarHireFact"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "locale": {
+          "type": "string"
+        },
+        "market": {
+          "type": "string"
+        },
+        "pickup_locations": {
+          "type": "object"
+        },
+        "popular_cars": {
+          "type": "object"
+        },
+        "providers": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.CarHireProvider"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.CarHireAutosuggestResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras holds, under skipped_results, the upstream rows that carry no\nentity_id (nothing to search with), exactly as upstream sent them.\nAbsent when no row was skipped.",
+          "type": "object"
+        },
+        "locale": {
+          "type": "string"
+        },
+        "market": {
+          "type": "string"
+        },
+        "places": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.CarHirePlace"
+          },
+          "type": "array"
+        },
+        "query": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.CarHireCityDealsResponse": {
+      "properties": {
+        "cheapest_months": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.CarHireMonth"
+          },
+          "type": "array"
+        },
+        "components": {
+          "type": "object"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "deals": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.CarHireDeal"
+          },
+          "type": "array"
+        },
+        "entity_id": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries the parts of the page's window.__HYDRATE payload that\ncomponents does not hold: under hydrate, every item with its name and\nprops and every component with its name and componentConfigName (the key\nit has under components, suffixed when the page repeats it). A component\nwith no config name or no props is returned whole there. Absent when the\npage has no such envelope.",
+          "type": "object"
+        },
+        "fast_facts": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.CarHireFact"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "locale": {
+          "type": "string"
+        },
+        "market": {
+          "type": "string"
+        },
+        "pickup_locations": {
+          "type": "object"
+        },
+        "popular_cars": {
+          "type": "object"
+        },
+        "providers": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.CarHireProvider"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.CarHireDeal": {
+      "properties": {
+        "badges": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "car": {
+          "type": "string"
+        },
+        "car_type": {
+          "type": "string"
+        },
+        "class": {
+          "type": "string"
+        },
+        "group_key": {
+          "type": "object"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "indicative_price": {
+          "type": "number"
+        },
+        "policies": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "price": {
+          "type": "string"
+        },
+        "price_leading": {
+          "type": "string"
+        },
+        "price_trailing": {
+          "type": "string"
+        },
+        "results_url": {
+          "type": "string"
+        },
+        "supplier": {
+          "type": "string"
+        },
+        "supplier_logo": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.CarHireFact": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.CarHireMonth": {
+      "properties": {
+        "formatted_price": {
+          "type": "string"
+        },
+        "month": {
+          "type": "string"
+        },
+        "month_name": {
+          "type": "string"
+        },
+        "price": {
+          "type": "number"
+        },
+        "results_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.CarHirePlace": {
+      "properties": {
+        "entity_id": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object. Absent when nothing is left over.",
+          "type": "object"
+        },
+        "hierarchy": {
+          "type": "string"
+        },
+        "highlight_hierarchy": {
+          "type": "string"
+        },
+        "highlight_name": {
+          "type": "string"
+        },
+        "latitude": {
+          "type": "number"
+        },
+        "longitude": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.CarHireProvider": {
+      "properties": {
+        "cheapest": {
+          "type": "number"
+        },
+        "id": {
+          "type": "string"
+        },
+        "logo_url": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "price": {
+          "type": "string"
+        },
+        "rating": {
+          "type": "object"
+        },
+        "results_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.Carrier": {
+      "properties": {
+        "alliance_id": {
+          "type": "integer"
+        },
+        "alternate_id": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "logo_url": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.CarrierStat": {
+      "properties": {
+        "alliance_id": {
+          "type": "integer"
+        },
+        "alternate_id": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object (arrays aligned by index). Absent when\nnothing is left over.",
+          "type": "object"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "logo_url": {
+          "type": "string"
+        },
+        "min_price": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.CityAirports": {
+      "properties": {
+        "airports": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.LayoverAirport"
+          },
+          "type": "array"
+        },
+        "city": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.CurrenciesResponse": {
+      "properties": {
+        "currencies": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.Currency"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries the upstream response members besides the currency list\nand, under skipped_items, list rows that carry no currency code. Absent\nwhen nothing is left over.",
+          "type": "object"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.Currency": {
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "decimal_digits": {
+          "type": "integer"
+        },
+        "decimal_separator": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object. Absent when nothing is left over.",
+          "type": "object"
+        },
+        "name": {
+          "type": "string"
+        },
+        "popular": {
+          "type": "boolean"
+        },
+        "positive_format": {
+          "type": "string"
+        },
+        "secondary_symbol": {
+          "type": "string"
+        },
+        "space_between_amount_and_symbol": {
+          "type": "boolean"
+        },
+        "symbol": {
+          "type": "string"
+        },
+        "symbol_on_left": {
+          "type": "boolean"
+        },
+        "symbols": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "thousands_separator": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.Defaults": {
+      "properties": {
+        "currency": {
+          "type": "string"
+        },
+        "locale": {
+          "type": "string"
+        },
+        "market": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.DropDeal": {
+      "properties": {
+        "acceptable_price": {
+          "$ref": "#/definitions/skyscanner.DropMoney"
+        },
+        "badge": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "dates": {
+          "type": "string"
+        },
+        "destination": {
+          "type": "string"
+        },
+        "display_legs": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.DropLeg"
+          },
+          "type": "array"
+        },
+        "drop_id": {
+          "type": "string"
+        },
+        "duration": {
+          "type": "string"
+        },
+        "expiry": {
+          "$ref": "#/definitions/skyscanner.DropTime"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object (arrays aligned by index). Absent when\nnothing is left over.",
+          "type": "object"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "itinerary": {
+          "$ref": "#/definitions/skyscanner.DropItinerary"
+        },
+        "leg_contexts": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.DropLegContext"
+          },
+          "type": "array"
+        },
+        "previous_price": {
+          "type": "string"
+        },
+        "price": {
+          "type": "string"
+        },
+        "price_difference": {
+          "$ref": "#/definitions/skyscanner.DropPriceDifference"
+        },
+        "price_trailing": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "tracking_parameters": {
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.DropEmptyState": {
+      "properties": {
+        "button_text": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "illustration_url": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.DropFareAttributes": {
+      "properties": {
+        "cabin_bag": {
+          "type": "boolean"
+        },
+        "checked_bag": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.DropItinerary": {
+      "properties": {
+        "context": {
+          "$ref": "#/definitions/skyscanner.DropItineraryContext"
+        },
+        "itinerary_id": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.DropItineraryContext": {
+      "properties": {
+        "cabin_class": {
+          "type": "string"
+        },
+        "fare_attributes": {
+          "$ref": "#/definitions/skyscanner.DropFareAttributes"
+        },
+        "passenger_group": {
+          "$ref": "#/definitions/skyscanner.DropPassengers"
+        },
+        "returns": {
+          "$ref": "#/definitions/skyscanner.DropReturns"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.DropItineraryLeg": {
+      "properties": {
+        "departure_date": {
+          "$ref": "#/definitions/skyscanner.DropTime"
+        },
+        "destination_entity_id": {
+          "type": "string"
+        },
+        "leg_index": {
+          "type": "integer"
+        },
+        "origin_entity_id": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.DropLeg": {
+      "properties": {
+        "destination_airport_iata_code": {
+          "type": "string"
+        },
+        "leg_index": {
+          "type": "integer"
+        },
+        "origin_airport_iata_code": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.DropLegContext": {
+      "properties": {
+        "departure_date_time": {
+          "$ref": "#/definitions/skyscanner.DropTime"
+        },
+        "destination_parent_entity_id": {
+          "type": "string"
+        },
+        "leg_index": {
+          "type": "integer"
+        },
+        "origin_parent_entity_id": {
+          "type": "string"
+        },
+        "stop_count": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.DropMoney": {
+      "properties": {
+        "amount": {
+          "type": "number"
+        },
+        "currency_code": {
+          "type": "string"
+        },
+        "raw_amount": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.DropNearbyAlternatives": {
+      "properties": {
+        "destination": {
+          "type": "boolean"
+        },
+        "origin": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.DropPassengers": {
+      "properties": {
+        "adult_count": {
+          "type": "integer"
+        },
+        "non_adult_ages": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.DropPriceDifference": {
+      "properties": {
+        "absolute_price_difference": {
+          "$ref": "#/definitions/skyscanner.DropMoney"
+        },
+        "current_price": {
+          "$ref": "#/definitions/skyscanner.DropMoney"
+        },
+        "percent_difference": {
+          "type": "number"
+        },
+        "reference_price": {
+          "$ref": "#/definitions/skyscanner.DropMoney"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.DropReturns": {
+      "properties": {
+        "legs": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.DropItineraryLeg"
+          },
+          "type": "array"
+        },
+        "nearby_alternatives": {
+          "$ref": "#/definitions/skyscanner.DropNearbyAlternatives"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.DropTime": {
+      "properties": {
+        "day": {
+          "type": "integer"
+        },
+        "hour": {
+          "type": "integer"
+        },
+        "local": {
+          "type": "string"
+        },
+        "minute": {
+          "type": "integer"
+        },
+        "month": {
+          "type": "integer"
+        },
+        "timezone": {
+          "type": "string"
+        },
+        "year": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.DropsResponse": {
+      "properties": {
+        "adults": {
+          "type": "integer"
+        },
+        "children_ages": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "deals": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.DropDeal"
+          },
+          "type": "array"
+        },
+        "empty": {
+          "$ref": "#/definitions/skyscanner.DropEmptyState"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object (arrays aligned by index). Absent when\nnothing is left over.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "footer": {
+          "type": "string"
+        },
+        "header": {
+          "type": "string"
+        },
+        "locale": {
+          "type": "string"
+        },
+        "market": {
+          "type": "string"
+        },
+        "origin": {
+          "type": "string"
+        },
+        "should_report_differences": {
+          "type": "boolean"
+        },
+        "sub_header": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.Emissions": {
+      "properties": {
+        "delta_percent": {
+          "type": "number"
+        },
+        "kg": {
+          "type": "number"
+        },
+        "level": {
+          "type": "string"
+        },
+        "typical_kg": {
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.ExploreBucket": {
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.ExploreDestination": {
+      "properties": {
+        "buckets": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "cheapest_is_direct": {
+          "type": "boolean"
+        },
+        "cheapest_price": {
+          "type": "number"
+        },
+        "cheapest_price_formatted": {
+          "type": "string"
+        },
+        "continent_code": {
+          "type": "string"
+        },
+        "continent_name": {
+          "type": "string"
+        },
+        "direct_flights_available": {
+          "type": "boolean"
+        },
+        "direct_price": {
+          "type": "number"
+        },
+        "direct_price_formatted": {
+          "type": "string"
+        },
+        "entity_id": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this destination does not model, in\nthe shape of the upstream result: the other flight and hotel quotes, the\ninline creative of a sponsored row, tracking data. Absent when nothing is\nleft over.",
+          "type": "object"
+        },
+        "hotel_price_formatted": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "sky_code": {
+          "type": "string"
+        },
+        "sponsored": {
+          "type": "boolean"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.ExplorePriceDay": {
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this day does not model, in the shape\nof the upstream object, including the price amount and unit exactly as\nsent. Absent when nothing is left over.",
+          "type": "object"
+        },
+        "price": {
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.ExploreResponse": {
+      "properties": {
+        "bucket": {
+          "type": "string"
+        },
+        "buckets": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.ExploreBucket"
+          },
+          "type": "array"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "depart": {
+          "type": "string"
+        },
+        "destination": {
+          "type": "string"
+        },
+        "destinations": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.ExploreDestination"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this response does not model, in the\nshape of the upstream object (arrays aligned by index): the session\ncontext, the section's feature flags, each tab's own quotes and result\nids. skipped_results holds the section's non-location rows (ads and\ncreatives) that the destination list leaves out. Absent when nothing is\nleft over.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "locale": {
+          "type": "string"
+        },
+        "market": {
+          "type": "string"
+        },
+        "offset": {
+          "type": "integer"
+        },
+        "origin": {
+          "type": "string"
+        },
+        "return": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "view": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.FarePolicy": {
+      "properties": {
+        "cancellation_allowed": {
+          "type": "boolean"
+        },
+        "change_allowed": {
+          "type": "boolean"
+        },
+        "partially_changeable": {
+          "type": "boolean"
+        },
+        "partially_refundable": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.FilterStats": {
+      "properties": {
+        "airports": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.CityAirports"
+          },
+          "type": "array"
+        },
+        "alliances": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.Alliance"
+          },
+          "type": "array"
+        },
+        "carriers": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.CarrierStat"
+          },
+          "type": "array"
+        },
+        "duration_max": {
+          "type": "integer"
+        },
+        "duration_min": {
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object (arrays aligned by index). Absent when\nnothing is left over.",
+          "type": "object"
+        },
+        "layover_airports": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.LayoverAirport"
+          },
+          "type": "array"
+        },
+        "layover_max": {
+          "type": "integer"
+        },
+        "layover_min": {
+          "type": "integer"
+        },
+        "stops": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.StopPrice"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.FlightBoardAirport": {
+      "properties": {
+        "commercial": {
+          "type": "boolean"
+        },
+        "entity_id": {
+          "type": "string"
+        },
+        "iata_code": {
+          "type": "string"
+        },
+        "location": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.FlightBoardPlace"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.FlightBoardCodeshare": {
+      "properties": {
+        "airline_id": {
+          "type": "string"
+        },
+        "airline_name": {
+          "type": "string"
+        },
+        "flight_number": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.FlightBoardFlight": {
+      "properties": {
+        "airline_id": {
+          "type": "string"
+        },
+        "airline_name": {
+          "type": "string"
+        },
+        "arrival_airport_code": {
+          "type": "string"
+        },
+        "arrival_airport_name": {
+          "type": "string"
+        },
+        "code_share": {
+          "type": "boolean"
+        },
+        "codeshares": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.FlightBoardCodeshare"
+          },
+          "type": "array"
+        },
+        "departure_airport_code": {
+          "type": "string"
+        },
+        "departure_airport_name": {
+          "type": "string"
+        },
+        "estimated_departure_time": {
+          "type": "string"
+        },
+        "estimated_time": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object. Absent when nothing is left over.",
+          "type": "object"
+        },
+        "flight_number": {
+          "type": "string"
+        },
+        "flight_tracker_url": {
+          "type": "string"
+        },
+        "gate": {
+          "type": "string"
+        },
+        "is_diverted": {
+          "type": "boolean"
+        },
+        "local_estimated_departure_time": {
+          "type": "string"
+        },
+        "local_estimated_time": {
+          "type": "string"
+        },
+        "local_scheduled_departure_time": {
+          "type": "string"
+        },
+        "local_scheduled_time": {
+          "type": "string"
+        },
+        "operating_flight_number": {
+          "type": "string"
+        },
+        "schedule_instance_key": {
+          "type": "string"
+        },
+        "scheduled_arrival_airport_code": {
+          "type": "string"
+        },
+        "scheduled_arrival_airport_name": {
+          "type": "string"
+        },
+        "scheduled_departure_time": {
+          "type": "string"
+        },
+        "scheduled_time": {
+          "description": "The row's own side of the board: arrivals report the arrival fields,\ndepartures the departure fields, exactly as the service sends them.",
+          "type": "string"
+        },
+        "secondary_flight_number": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "terminal": {
+          "type": "string"
+        },
+        "terminal_localised": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.FlightBoardPlace": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.FlightBoardResponse": {
+      "properties": {
+        "airport": {
+          "$ref": "#/definitions/skyscanner.FlightBoardAirport"
+        },
+        "direction": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object. Absent when nothing is left over.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "flights": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.FlightBoardFlight"
+          },
+          "type": "array"
+        },
+        "include_flight_tracker_urls": {
+          "type": "boolean"
+        },
+        "locale": {
+          "type": "string"
+        },
+        "market": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.FlightQuery": {
+      "properties": {
+        "adults": {
+          "type": "integer"
+        },
+        "bags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "cabin_class": {
+          "type": "string"
+        },
+        "child_ages": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "legs": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.QueryLeg"
+          },
+          "type": "array"
+        },
+        "locale": {
+          "type": "string"
+        },
+        "market": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "trip_type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.FlightSearchResponse": {
+      "properties": {
+        "agents": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.Agent"
+          },
+          "type": "array"
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object (arrays aligned by index). Absent when\nnothing is left over.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "filter_stats": {
+          "$ref": "#/definitions/skyscanner.FilterStats"
+        },
+        "filtered_total": {
+          "type": "integer"
+        },
+        "itineraries": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.Itinerary"
+          },
+          "type": "array"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "offset": {
+          "type": "integer"
+        },
+        "polls": {
+          "type": "integer"
+        },
+        "query": {
+          "$ref": "#/definitions/skyscanner.FlightQuery"
+        },
+        "total_results": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.FlightStatus": {
+      "properties": {
+        "actual_arrival": {
+          "type": "string"
+        },
+        "actual_departure": {
+          "type": "string"
+        },
+        "aircraft_type": {
+          "type": "string"
+        },
+        "airline_id": {
+          "type": "string"
+        },
+        "airline_name": {
+          "type": "string"
+        },
+        "arrival_airport_code": {
+          "type": "string"
+        },
+        "arrival_airport_name": {
+          "type": "string"
+        },
+        "arrival_gate": {
+          "type": "string"
+        },
+        "arrival_terminal": {
+          "type": "string"
+        },
+        "baggage_belt": {
+          "type": "string"
+        },
+        "boarding_gate": {
+          "type": "string"
+        },
+        "check_in_counter": {
+          "type": "string"
+        },
+        "codeshares": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.FlightStatusCodeshare"
+          },
+          "type": "array"
+        },
+        "departure_airport_code": {
+          "type": "string"
+        },
+        "departure_airport_name": {
+          "type": "string"
+        },
+        "departure_terminal": {
+          "type": "string"
+        },
+        "estimated_arrival": {
+          "type": "string"
+        },
+        "estimated_departure": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object (arrays aligned by index). Absent when\nnothing is left over.",
+          "type": "object"
+        },
+        "flight_number": {
+          "type": "string"
+        },
+        "flight_type": {
+          "type": "string"
+        },
+        "is_diverted": {
+          "type": "boolean"
+        },
+        "local_times": {
+          "$ref": "#/definitions/skyscanner.FlightStatusLocalTimes"
+        },
+        "operating_flight_number": {
+          "type": "string"
+        },
+        "schedule_instance_key": {
+          "type": "string"
+        },
+        "scheduled_arrival": {
+          "type": "string"
+        },
+        "scheduled_arrival_airport_code": {
+          "type": "string"
+        },
+        "scheduled_arrival_airport_name": {
+          "type": "string"
+        },
+        "scheduled_departure": {
+          "type": "string"
+        },
+        "secondary_flight_number": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "updated_at": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.FlightStatusCodeshare": {
+      "properties": {
+        "airline_id": {
+          "type": "string"
+        },
+        "airline_name": {
+          "type": "string"
+        },
+        "flight_number": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.FlightStatusLocalTimes": {
+      "properties": {
+        "actual_arrival": {
+          "type": "string"
+        },
+        "actual_departure": {
+          "type": "string"
+        },
+        "estimated_arrival": {
+          "type": "string"
+        },
+        "estimated_departure": {
+          "type": "string"
+        },
+        "scheduled_arrival": {
+          "type": "string"
+        },
+        "scheduled_departure": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.FlightStatusResponse": {
+      "properties": {
+        "carrier_code": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every member of the tracker component the typed shape\ndoes not model, in the shape of the upstream object: the requested\ncarrier code and flight number as the page echoed them, the page's\nlocalised label table (strings) and any new member. Absent when nothing\nis left over.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "flight_number": {
+          "type": "string"
+        },
+        "flights": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.FlightStatus"
+          },
+          "type": "array"
+        },
+        "locale": {
+          "type": "string"
+        },
+        "no_results": {
+          "type": "boolean"
+        },
+        "numeric_part": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.HomeFeedComponent": {
+      "properties": {
+        "component_id": {
+          "type": "string"
+        },
+        "content": {
+          "type": "object"
+        },
+        "creative_id": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object (arrays aligned by index). Absent when\nnothing is left over.",
+          "type": "object"
+        },
+        "placement_id": {
+          "type": "string"
+        },
+        "priority": {
+          "type": "string"
+        },
+        "tracking_id": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.HomeFeedResponse": {
+      "properties": {
+        "components": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.HomeFeedComponent"
+          },
+          "type": "array"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream member besides guid and the component\nlist, in the shape of the upstream object, and, under\nskipped_components, the components that carry no type. Absent when\nnothing is left over.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "guid": {
+          "type": "string"
+        },
+        "locale": {
+          "type": "string"
+        },
+        "market": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.Hotel": {
+      "properties": {
+        "accommodation_specs": {
+          "type": "object"
+        },
+        "accommodation_type": {
+          "type": "string"
+        },
+        "accommodation_type_label": {
+          "type": "string"
+        },
+        "ai_label": {
+          "type": "string"
+        },
+        "cheapest_price": {
+          "type": "object"
+        },
+        "debug_info": {
+          "type": "string"
+        },
+        "details_url": {
+          "type": "string"
+        },
+        "distance": {
+          "type": "object"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object (image and star leftovers included).\nOffers carry their own extras. Absent when nothing is left over.",
+          "type": "object"
+        },
+        "highlight_amenities": {
+          "type": "object"
+        },
+        "hotel_context_token": {
+          "type": "string"
+        },
+        "hotel_labels": {
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "images": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "inbound": {
+          "type": "boolean"
+        },
+        "llm_summary": {
+          "type": "object"
+        },
+        "location": {
+          "type": "object"
+        },
+        "name": {
+          "type": "string"
+        },
+        "partner_offers": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.HotelPartnerOffer"
+          },
+          "type": "array"
+        },
+        "partner_price_status": {
+          "type": "string"
+        },
+        "pivot": {
+          "type": "boolean"
+        },
+        "price_band": {
+          "type": "object"
+        },
+        "price_per_night": {
+          "type": "number"
+        },
+        "price_total": {
+          "type": "number"
+        },
+        "review_summary": {
+          "type": "object"
+        },
+        "stars": {
+          "type": "integer"
+        },
+        "stars_label": {
+          "type": "string"
+        },
+        "upsorted": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.HotelAlternativeDate": {
+      "properties": {
+        "checkin": {
+          "type": "string"
+        },
+        "checkout": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "nightly_median_price": {
+          "type": "number"
+        },
+        "optimal": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.HotelAutosuggestResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras holds, under skipped_results, the upstream rows that carry no\nentity_id (nothing to search with), exactly as upstream sent them.\nAbsent when no row was skipped.",
+          "type": "object"
+        },
+        "locale": {
+          "type": "string"
+        },
+        "market": {
+          "type": "string"
+        },
+        "places": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.HotelPlace"
+          },
+          "type": "array"
+        },
+        "query": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.HotelDetailsResponse": {
+      "properties": {
+        "accommodation_specs": {
+          "type": "object"
+        },
+        "accommodation_type": {
+          "type": "string"
+        },
+        "amenities": {
+          "type": "object"
+        },
+        "chain_group": {
+          "type": "object"
+        },
+        "checkin_time": {
+          "type": "object"
+        },
+        "checkout_time": {
+          "type": "object"
+        },
+        "confident_review": {
+          "type": "string"
+        },
+        "curation_infos": {
+          "type": "object"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "description": {
+          "type": "object"
+        },
+        "distance_reference": {
+          "type": "object"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object (arrays aligned by index). Absent when\nnothing is left over.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "gallery": {
+          "type": "object"
+        },
+        "hotel_id": {
+          "type": "string"
+        },
+        "image_count": {
+          "type": "integer"
+        },
+        "llm_summary": {
+          "type": "object"
+        },
+        "locale": {
+          "type": "string"
+        },
+        "location": {
+          "type": "object"
+        },
+        "market": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "policies": {
+          "type": "object"
+        },
+        "review_images": {
+          "type": "object"
+        },
+        "review_summary": {
+          "type": "object"
+        },
+        "stars": {
+          "type": "integer"
+        },
+        "stars_label": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.HotelLimits": {
+      "properties": {
+        "default_adults": {
+          "type": "integer"
+        },
+        "default_page_limit": {
+          "type": "integer"
+        },
+        "default_rooms": {
+          "type": "integer"
+        },
+        "max_adults": {
+          "type": "integer"
+        },
+        "max_child_age": {
+          "type": "integer"
+        },
+        "max_children": {
+          "type": "integer"
+        },
+        "max_days_ahead": {
+          "type": "integer"
+        },
+        "max_reviews_limit": {
+          "type": "integer"
+        },
+        "max_rooms": {
+          "type": "integer"
+        },
+        "max_search_limit": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.HotelNearbyPOI": {
+      "properties": {
+        "address": {
+          "type": "string"
+        },
+        "distance_with_unit": {
+          "type": "string"
+        },
+        "entity_id": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object. Absent when nothing is left over.",
+          "type": "object"
+        },
+        "images": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "latitude": {
+          "type": "number"
+        },
+        "longitude": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        },
+        "poi_type_name": {
+          "type": "string"
+        },
+        "review_count": {
+          "type": "integer"
+        },
+        "review_score": {
+          "type": "number"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.HotelNearbyPOIsResponse": {
+      "properties": {
+        "city_id": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object (the response header included). Absent\nwhen nothing is left over.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "hotel_id": {
+          "type": "string"
+        },
+        "latitude": {
+          "type": "number"
+        },
+        "locale": {
+          "type": "string"
+        },
+        "longitude": {
+          "type": "number"
+        },
+        "poi_id": {
+          "type": "string"
+        },
+        "results": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.HotelNearbyResults"
+          },
+          "type": "array"
+        },
+        "scopes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.HotelNearbyResults": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object. Absent when nothing is left over.",
+          "type": "object"
+        },
+        "pois": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.HotelNearbyPOI"
+          },
+          "type": "array"
+        },
+        "scope": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.HotelOffer": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object. Absent when nothing is left over.",
+          "type": "object"
+        },
+        "features": {
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "offer_price": {
+          "type": "object"
+        },
+        "official_partner": {
+          "type": "boolean"
+        },
+        "original_room_name": {
+          "type": "string"
+        },
+        "partner": {
+          "$ref": "#/definitions/skyscanner.HotelPartner"
+        },
+        "partner_ranking": {
+          "type": "integer"
+        },
+        "price": {
+          "type": "object"
+        },
+        "price_insights": {
+          "type": "object"
+        },
+        "price_per_night": {
+          "type": "number"
+        },
+        "price_total": {
+          "type": "number"
+        },
+        "room_global_id": {
+          "type": "string"
+        },
+        "room_name": {
+          "type": "string"
+        },
+        "room_name_dimensions": {
+          "type": "object"
+        },
+        "room_type": {
+          "type": "string"
+        },
+        "show_partner_logo": {
+          "type": "boolean"
+        },
+        "tags": {
+          "type": "object"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.HotelOptionsResponse": {
+      "properties": {
+        "confident_types": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "defaults": {
+          "$ref": "#/definitions/skyscanner.Defaults"
+        },
+        "discount_types": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "guest_ratings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "hotel_sorts": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "insight_entity_types": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "limits": {
+          "$ref": "#/definitions/skyscanner.HotelLimits"
+        },
+        "per_search_filters": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "price_filter_option_keys": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "price_levels": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "price_types": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "review_filter_types": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "review_guest_types": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "review_ratings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "review_sorts": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "star_ratings": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.HotelPartner": {
+      "properties": {
+        "circle_logo": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object. Absent when nothing is left over.",
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "logo": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "small_logo": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.HotelPartnerOffer": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object. Absent when nothing is left over.",
+          "type": "object"
+        },
+        "offers": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.HotelOffer"
+          },
+          "type": "array"
+        },
+        "partner": {
+          "$ref": "#/definitions/skyscanner.HotelPartner"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.HotelPlace": {
+      "properties": {
+        "entity_id": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object (points of interest included). Absent when\nnothing is left over.",
+          "type": "object"
+        },
+        "hierarchy": {
+          "type": "string"
+        },
+        "highlight_hierarchy": {
+          "type": "string"
+        },
+        "highlight_name": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "latitude": {
+          "type": "number"
+        },
+        "longitude": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        },
+        "pois": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.HotelPlacePOI"
+          },
+          "type": "array"
+        },
+        "score": {
+          "type": "number"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.HotelPlacePOI": {
+      "properties": {
+        "entity_id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.HotelPriceInsightsResponse": {
+      "properties": {
+        "alternative_dates": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.HotelAlternativeDate"
+          },
+          "type": "array"
+        },
+        "baseline_price": {
+          "type": "number"
+        },
+        "checkin": {
+          "type": "string"
+        },
+        "checkout": {
+          "type": "string"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "entity_id": {
+          "type": "string"
+        },
+        "entity_type": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object (arrays aligned by index). Absent when\nnothing is left over.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "locale": {
+          "type": "string"
+        },
+        "market": {
+          "type": "string"
+        },
+        "price_band": {
+          "type": "object"
+        },
+        "price_level": {
+          "type": "string"
+        },
+        "price_level_insight": {
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.HotelPricesResponse": {
+      "properties": {
+        "complete": {
+          "type": "boolean"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "details_url": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object (arrays aligned by index). Absent when\nnothing is left over.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "filtered": {
+          "type": "boolean"
+        },
+        "filters": {
+          "type": "object"
+        },
+        "hotel_context_token": {
+          "type": "string"
+        },
+        "hotel_id": {
+          "type": "string"
+        },
+        "min_total_price": {
+          "type": "number"
+        },
+        "offer_groups": {
+          "type": "object"
+        },
+        "offers": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.HotelOffer"
+          },
+          "type": "array"
+        },
+        "partner_offers": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.HotelPartnerOffer"
+          },
+          "type": "array"
+        },
+        "policy_info": {
+          "type": "string"
+        },
+        "polls": {
+          "type": "integer"
+        },
+        "price_type": {
+          "type": "string"
+        },
+        "query": {
+          "$ref": "#/definitions/skyscanner.HotelSearchQuery"
+        },
+        "response_filters": {
+          "type": "object"
+        },
+        "room_filters": {
+          "type": "object"
+        },
+        "search_id": {
+          "type": "string"
+        },
+        "tax_and_fee_policy": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.HotelReview": {
+      "properties": {
+        "country": {
+          "type": "object"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object (arrays aligned by index). Absent when\nnothing is left over.",
+          "type": "object"
+        },
+        "guest_type": {
+          "type": "string"
+        },
+        "images": {
+          "type": "object"
+        },
+        "locale": {
+          "type": "string"
+        },
+        "logo": {
+          "type": "string"
+        },
+        "partner": {
+          "$ref": "#/definitions/skyscanner.HotelPartner"
+        },
+        "partner_review_id": {
+          "type": "string"
+        },
+        "rating": {
+          "type": "number"
+        },
+        "replies": {
+          "type": "object"
+        },
+        "review": {
+          "type": "string"
+        },
+        "review_date": {
+          "type": "string"
+        },
+        "stay_date": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "translated": {
+          "type": "boolean"
+        },
+        "translation_type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.HotelReviewsResponse": {
+      "properties": {
+        "available_reviews": {
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object (arrays aligned by index). Absent when\nnothing is left over.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "filter_groups": {
+          "type": "object"
+        },
+        "filters": {
+          "additionalProperties": {},
+          "type": "object"
+        },
+        "hotel_id": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "locale": {
+          "type": "string"
+        },
+        "offset": {
+          "type": "integer"
+        },
+        "partners": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.HotelPartner"
+          },
+          "type": "array"
+        },
+        "review_detail_link": {
+          "type": "string"
+        },
+        "reviews": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.HotelReview"
+          },
+          "type": "array"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "sorts": {
+          "type": "object"
+        },
+        "total_pages": {
+          "type": "integer"
+        },
+        "total_reviews": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.HotelSearchQuery": {
+      "properties": {
+        "adults": {
+          "type": "integer"
+        },
+        "checkin": {
+          "type": "string"
+        },
+        "checkout": {
+          "type": "string"
+        },
+        "child_ages": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "entity_id": {
+          "type": "string"
+        },
+        "filters": {
+          "additionalProperties": {},
+          "type": "object"
+        },
+        "locale": {
+          "type": "string"
+        },
+        "market": {
+          "type": "string"
+        },
+        "price_type": {
+          "type": "string"
+        },
+        "rooms": {
+          "type": "integer"
+        },
+        "sort": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.HotelSearchResponse": {
+      "properties": {
+        "complete": {
+          "type": "boolean"
+        },
+        "completion_percentage": {
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object: the search status and session token, the\nheader block and any new key. Hotels and partners carry their own\nextras. Absent when nothing is left over.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "filters": {
+          "type": "object"
+        },
+        "hotels": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.Hotel"
+          },
+          "type": "array"
+        },
+        "inbound_total": {
+          "type": "integer"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "map": {
+          "type": "object"
+        },
+        "median_min_price": {
+          "type": "number"
+        },
+        "neighbourhoods": {
+          "type": "object"
+        },
+        "offset": {
+          "type": "integer"
+        },
+        "open_text_summaries": {
+          "type": "object"
+        },
+        "partners": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.HotelPartner"
+          },
+          "type": "array"
+        },
+        "pois": {
+          "type": "object"
+        },
+        "polls": {
+          "type": "integer"
+        },
+        "price_type": {
+          "type": "string"
+        },
+        "query": {
+          "$ref": "#/definitions/skyscanner.HotelSearchQuery"
+        },
+        "search_id": {
+          "type": "string"
+        },
+        "search_summary": {
+          "type": "object"
+        },
+        "search_target": {
+          "type": "object"
+        },
+        "sorts": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.HotelSort"
+          },
+          "type": "array"
+        },
+        "tax_and_fee_policy": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.HotelSort": {
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "selected": {
+          "type": "boolean"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "upstream": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.Itinerary": {
+      "properties": {
+        "emissions": {
+          "$ref": "#/definitions/skyscanner.Emissions"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object (arrays aligned by index). Absent when\nnothing is left over.",
+          "type": "object"
+        },
+        "fare_policy": {
+          "$ref": "#/definitions/skyscanner.FarePolicy"
+        },
+        "id": {
+          "type": "string"
+        },
+        "legs": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.Leg"
+          },
+          "type": "array"
+        },
+        "price": {
+          "type": "number"
+        },
+        "price_formatted": {
+          "type": "string"
+        },
+        "pricing_options": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.PricingOption"
+          },
+          "type": "array"
+        },
+        "protected_self_transfer": {
+          "type": "boolean"
+        },
+        "score": {
+          "type": "number"
+        },
+        "self_transfer": {
+          "type": "boolean"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.LayoverAirport": {
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "entity_id": {
+          "type": "string"
+        },
+        "min_price": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.Leg": {
+      "properties": {
+        "arrival": {
+          "type": "string"
+        },
+        "day_change": {
+          "type": "integer"
+        },
+        "departure": {
+          "type": "string"
+        },
+        "destination": {
+          "$ref": "#/definitions/skyscanner.LegPlace"
+        },
+        "duration_minutes": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "string"
+        },
+        "marketing_carriers": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.Carrier"
+          },
+          "type": "array"
+        },
+        "operating_carriers": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.Carrier"
+          },
+          "type": "array"
+        },
+        "operation_type": {
+          "type": "string"
+        },
+        "origin": {
+          "$ref": "#/definitions/skyscanner.LegPlace"
+        },
+        "segments": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.Segment"
+          },
+          "type": "array"
+        },
+        "stop_count": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.LegPlace": {
+      "properties": {
+        "city": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "entity_id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.Limits": {
+      "properties": {
+        "max_adults": {
+          "type": "integer"
+        },
+        "max_child_age": {
+          "type": "integer"
+        },
+        "max_children": {
+          "type": "integer"
+        },
+        "max_legs": {
+          "type": "integer"
+        },
+        "max_page_size": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.Locale": {
+      "properties": {
+        "character_set": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string"
+        },
+        "default_currency": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object. Absent when nothing is left over.",
+          "type": "object"
+        },
+        "fallback_locales": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "is_pre_release": {
+          "type": "boolean"
+        },
+        "native_name": {
+          "type": "string"
+        },
+        "native_short_name": {
+          "type": "string"
+        },
+        "right_to_left": {
+          "type": "boolean"
+        },
+        "supported_on_app": {
+          "type": "boolean"
+        },
+        "supported_on_web": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.LocalesResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries the upstream response members besides the locale list\nand, under skipped_items, the pseudo-locales the list leaves out (they\nare not real site languages). Absent when nothing is left over.",
+          "type": "object"
+        },
+        "locales": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.Locale"
+          },
+          "type": "array"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.Market": {
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "default_currency": {
+          "type": "string"
+        },
+        "default_locale": {
+          "type": "string"
+        },
+        "dialling_code": {
+          "type": "string"
+        },
+        "distance_unit": {
+          "type": "string"
+        },
+        "domain": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object. Absent when nothing is left over.",
+          "type": "object"
+        },
+        "has_dedicated_domain": {
+          "type": "boolean"
+        },
+        "is_pre_release": {
+          "type": "boolean"
+        },
+        "main_market_for_default_locale": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "native_name": {
+          "type": "string"
+        },
+        "secondary_locales": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.MarketsResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries the upstream response members besides the market list\n(arrays aligned by index) and, under skipped_items, list rows that carry\nno market code. Absent when nothing is left over.",
+          "type": "object"
+        },
+        "locale": {
+          "type": "string"
+        },
+        "markets": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.Market"
+          },
+          "type": "array"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.MonthCalendarResponse": {
+      "properties": {
+        "currency": {
+          "type": "string"
+        },
+        "destination": {
+          "type": "string"
+        },
+        "direct_only": {
+          "type": "boolean"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object (arrays aligned by index). Absent when\nnothing is left over.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "locale": {
+          "type": "string"
+        },
+        "market": {
+          "type": "string"
+        },
+        "months": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.CalendarMonth"
+          },
+          "type": "array"
+        },
+        "origin": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.NearbyPlace": {
+      "properties": {
+        "city_id": {
+          "type": "string"
+        },
+        "distance": {
+          "type": "number"
+        },
+        "distance_unit": {
+          "type": "string"
+        },
+        "entity_id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "sky_id": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.OptionsResponse": {
+      "properties": {
+        "bags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "cabin_classes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "defaults": {
+          "$ref": "#/definitions/skyscanner.Defaults"
+        },
+        "emission_levels": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "explore_buckets": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "explore_date_formats": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "explore_price_trip_types": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "limits": {
+          "$ref": "#/definitions/skyscanner.Limits"
+        },
+        "month_price_categories": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "place_types": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "price_groups": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sorts": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "stops": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.Place": {
+      "properties": {
+        "city_id": {
+          "type": "string"
+        },
+        "city_name": {
+          "type": "string"
+        },
+        "country_id": {
+          "type": "string"
+        },
+        "country_name": {
+          "type": "string"
+        },
+        "entity_id": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object (arrays aligned by index). Absent when\nnothing is left over.",
+          "type": "object"
+        },
+        "iata": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "latitude": {
+          "type": "number"
+        },
+        "longitude": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        },
+        "nearest_airport": {
+          "$ref": "#/definitions/skyscanner.NearbyPlace"
+        },
+        "parent_entity_id": {
+          "type": "string"
+        },
+        "region_id": {
+          "type": "string"
+        },
+        "sky_id": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.PlaceEntitiesResponse": {
+      "properties": {
+        "entities": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.PlaceEntity"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object. Absent when nothing is left over.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "locale": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.PlaceEntity": {
+      "properties": {
+        "country_code": {
+          "type": "string"
+        },
+        "entity_id": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object. Absent when nothing is left over.",
+          "type": "object"
+        },
+        "literals": {
+          "$ref": "#/definitions/skyscanner.PlaceLiterals"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.PlaceLiteral": {
+      "properties": {
+        "locale": {
+          "type": "string"
+        },
+        "names": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.PlaceLiterals": {
+      "properties": {
+        "alternate": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.PlaceLiteral"
+          },
+          "type": "array"
+        },
+        "canonical": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.PlaceLiteral"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.PriceCalendarExploreResponse": {
+      "properties": {
+        "cheapest": {
+          "$ref": "#/definitions/skyscanner.ExplorePriceDay"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "days": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.ExplorePriceDay"
+          },
+          "type": "array"
+        },
+        "destination": {
+          "type": "string"
+        },
+        "direct_only": {
+          "type": "boolean"
+        },
+        "extras": {
+          "description": "Extras carries every upstream member besides the day list, in the shape\nof the upstream object, and, under skipped_days, rows the list cannot\nplace (no day or an unparsable amount). Absent when nothing is left over.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "fixed_departure": {
+          "type": "boolean"
+        },
+        "market": {
+          "type": "string"
+        },
+        "origin": {
+          "type": "string"
+        },
+        "start_date": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "trip_type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.PriceCalendarResponse": {
+      "properties": {
+        "cheapest": {
+          "$ref": "#/definitions/skyscanner.CalendarDay"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "days": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.CalendarDay"
+          },
+          "type": "array"
+        },
+        "destination": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object (arrays aligned by index). Absent when\nnothing is left over.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "groups": {
+          "items": {
+            "$ref": "#/definitions/skyscanner.PriceGroup"
+          },
+          "type": "array"
+        },
+        "locale": {
+          "type": "string"
+        },
+        "market": {
+          "type": "string"
+        },
+        "origin": {
+          "type": "string"
+        },
+        "return_price": {
+          "type": "object"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.PriceGroup": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object (arrays aligned by index). Absent when\nnothing is left over.",
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.PricingOption": {
+      "properties": {
+        "agent_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "agent_names": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "booking_type": {
+          "type": "string"
+        },
+        "booking_url": {
+          "type": "string"
+        },
+        "price": {
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.QueryLeg": {
+      "properties": {
+        "date": {
+          "type": "string"
+        },
+        "destination": {
+          "type": "string"
+        },
+        "origin": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.SavingsGeneratorDestinationsResponse": {
+      "properties": {
+        "fetched_at": {
+          "type": "string"
+        },
+        "locale": {
+          "type": "string"
+        },
+        "month": {
+          "type": "string"
+        },
+        "origin": {
+          "type": "string"
+        },
+        "payload": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.SavingsGeneratorInsightsResponse": {
+      "properties": {
+        "currency": {
+          "type": "string"
+        },
+        "destination": {
+          "type": "string"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "locale": {
+          "type": "string"
+        },
+        "month": {
+          "type": "string"
+        },
+        "origin": {
+          "type": "string"
+        },
+        "payload": {
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.SavingsGeneratorOptionsResponse": {
+      "properties": {
+        "currency": {
+          "type": "string"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "locale": {
+          "type": "string"
+        },
+        "payload": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.SavingsGeneratorSettingsResponse": {
+      "properties": {
+        "fetched_at": {
+          "type": "string"
+        },
+        "locale": {
+          "type": "string"
+        },
+        "payload": {
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.Segment": {
+      "properties": {
+        "arrival": {
+          "type": "string"
+        },
+        "departure": {
+          "type": "string"
+        },
+        "destination": {
+          "$ref": "#/definitions/skyscanner.SegmentPlace"
+        },
+        "duration_minutes": {
+          "type": "integer"
+        },
+        "flight_number": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "marketing_carrier": {
+          "$ref": "#/definitions/skyscanner.Carrier"
+        },
+        "operating_carrier": {
+          "$ref": "#/definitions/skyscanner.Carrier"
+        },
+        "origin": {
+          "$ref": "#/definitions/skyscanner.SegmentPlace"
+        },
+        "transport_mode": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.SegmentPlace": {
+      "properties": {
+        "city_entity_id": {
+          "type": "string"
+        },
+        "city_name": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "country_id": {
+          "type": "string"
+        },
+        "entity_id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.StopPrice": {
+      "properties": {
+        "available": {
+          "type": "boolean"
+        },
+        "min_price": {
+          "type": "number"
+        },
+        "price_formatted": {
+          "type": "string"
+        },
+        "stops": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.autosuggestResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/skyscanner.AutosuggestResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.carHireAirportDealsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/skyscanner.CarHireAirportDealsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.carHireAutosuggestResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/skyscanner.CarHireAutosuggestResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.carHireCityDealsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/skyscanner.CarHireCityDealsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.currenciesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/skyscanner.CurrenciesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.dropsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/skyscanner.DropsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.exploreResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/skyscanner.ExploreResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.flightBoardResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/skyscanner.FlightBoardResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.flightSearchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/skyscanner.FlightSearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.flightStatusResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/skyscanner.FlightStatusResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.homeFeedResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/skyscanner.HomeFeedResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.hotelAutosuggestResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/skyscanner.HotelAutosuggestResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.hotelDetailsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/skyscanner.HotelDetailsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.hotelNearbyPOIsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/skyscanner.HotelNearbyPOIsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.hotelOptionsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/skyscanner.HotelOptionsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.hotelPriceInsightsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/skyscanner.HotelPriceInsightsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.hotelPricesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/skyscanner.HotelPricesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.hotelReviewsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/skyscanner.HotelReviewsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.hotelSearchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/skyscanner.HotelSearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.localesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/skyscanner.LocalesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.marketsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/skyscanner.MarketsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.monthCalendarResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/skyscanner.MonthCalendarResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.optionsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/skyscanner.OptionsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.placeEntitiesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/skyscanner.PlaceEntitiesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.priceCalendarExploreResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/skyscanner.PriceCalendarExploreResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.priceCalendarResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/skyscanner.PriceCalendarResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.savingsGeneratorDestinationsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/skyscanner.SavingsGeneratorDestinationsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.savingsGeneratorInsightsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/skyscanner.SavingsGeneratorInsightsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.savingsGeneratorOptionsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/skyscanner.SavingsGeneratorOptionsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "skyscanner.savingsGeneratorSettingsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/skyscanner.SavingsGeneratorSettingsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/skyscanner/carhire/airport-deals": {
+      "get": {
+        "description": "Returns indicative daily prices, deal cards, monthly prices, rental-company ratings and raw page sections for an airport with a Skyscanner UK car-hire page. The page's hydrate envelope (item and component names, config names and any unkeyed component) is returned in the extras object.",
+        "operationId": "skyscanner-carhire-airport-deals",
+        "parameters": [
+          {
+            "description": "Three-letter IATA code for an airport with a UK car-hire page; discover codes with places autosuggest",
+            "in": "query",
+            "name": "airport_code",
+            "required": true,
+            "type": "string",
+            "x-example": "LHR"
+          },
+          {
+            "description": "Airport slug from the Skyscanner car hire page",
+            "in": "query",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "london-heathrow"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/skyscanner.carHireAirportDealsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Skyscanner car hire deals for an airport",
+        "tags": [
+          "skyscanner"
+        ]
+      }
+    },
+    "/skyscanner/carhire/autosuggest": {
+      "get": {
+        "description": "Returns Skyscanner's car hire pick-up and drop-off location suggestions for a text query: airports, cities, train stations and districts, each with its entity_id, type, hierarchy and coordinates. City entity ids feed the car hire city deals endpoint. Every upstream field the typed place does not model is returned in the place's extras object.",
+        "operationId": "skyscanner-carhire-autosuggest",
+        "parameters": [
+          {
+            "description": "Pick-up or drop-off text: a city, airport, station or district",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string",
+            "x-example": "heathrow"
+          },
+          {
+            "description": "Market code; defaults to UK",
+            "in": "query",
+            "name": "market",
+            "type": "string",
+            "x-example": "UK"
+          },
+          {
+            "description": "Locale; defaults to en-GB",
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en-GB"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/skyscanner.carHireAutosuggestResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Look up Skyscanner car hire locations",
+        "tags": [
+          "skyscanner"
+        ]
+      }
+    },
+    "/skyscanner/carhire/city-deals": {
+      "get": {
+        "description": "Returns the data on Skyscanner's car hire city page (skyscanner.net, UK market, GBP): indicative deal cards (car model, class, supplier, seats, bags, transmission, mileage policy, from-price per day and the results link with its car type), the cheapest month to hire, rental companies with ratings and from-prices, pick-up locations with prices, the most popular cars and fast facts (most popular company, average daily price, best time to book). Prices are recent indicative prices the page publishes, not live quotes; live car hire search is not available. The page's hydrate envelope (item and component names, config names and any unkeyed component) is returned in the extras object.",
+        "operationId": "skyscanner-carhire-city-deals",
+        "parameters": [
+          {
+            "description": "City entity id from the car hire autosuggest endpoint",
+            "in": "query",
+            "name": "entity_id",
+            "required": true,
+            "type": "string",
+            "x-example": "27539793"
+          },
+          {
+            "description": "City slug for the page URL, e.g. rome",
+            "in": "query",
+            "name": "slug",
+            "type": "string",
+            "x-example": "rome"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/skyscanner.carHireCityDealsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Skyscanner car hire deals for a city",
+        "tags": [
+          "skyscanner"
+        ]
+      }
+    },
+    "/skyscanner/currencies": {
+      "get": {
+        "description": "Returns every currency Skyscanner can price in, with its name, symbols, decimal digits, separators, symbol placement and whether it is a popular currency. Use a code as the currency parameter of the other Skyscanner endpoints.",
+        "operationId": "skyscanner-currencies",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/skyscanner.currenciesResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Skyscanner currencies",
+        "tags": [
+          "skyscanner"
+        ]
+      }
+    },
+    "/skyscanner/drops": {
+      "get": {
+        "description": "Returns the fares Skyscanner is currently promoting as dropped for one departure city: destination, travel dates, duration, previous and current price, the display legs, the price difference with its percentage, the expiry and the itinerary context the flight search can replay. Origins with nothing on offer return an empty-state block instead of deals.",
+        "operationId": "skyscanner-drops",
+        "parameters": [
+          {
+            "description": "Departure city or airport entity id from skyscanner-places-autosuggest",
+            "in": "query",
+            "name": "origin",
+            "required": true,
+            "type": "string",
+            "x-example": "27544008"
+          },
+          {
+            "description": "Number of adults; 1-8",
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "in": "query",
+            "name": "adults",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Comma-separated child ages 0-17, up to 8 children",
+            "in": "query",
+            "name": "children_ages",
+            "type": "string",
+            "x-example": "4,7"
+          },
+          {
+            "description": "Market from skyscanner-markets; defaults to UK",
+            "in": "query",
+            "name": "market",
+            "type": "string",
+            "x-example": "UK"
+          },
+          {
+            "description": "Locale from skyscanner-locales; defaults to en-GB",
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en-GB"
+          },
+          {
+            "description": "Currency from skyscanner-currencies; defaults to GBP",
+            "in": "query",
+            "name": "currency",
+            "type": "string",
+            "x-example": "GBP"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/skyscanner.dropsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List today's just-dropped fares from a city",
+        "tags": [
+          "skyscanner"
+        ]
+      }
+    },
+    "/skyscanner/flights/board": {
+      "get": {
+        "description": "Returns the whole board Skyscanner publishes for one airport: every arriving or departing flight with its airline, flight number, status, scheduled and estimated times (UTC and airport-local), terminal, gate, codeshares, operating and secondary flight numbers, and the link to the flight tracker. Both the arrivals and the departures list are always returned by the upstream; this endpoint selects the requested direction only.",
+        "operationId": "skyscanner-flight-board",
+        "parameters": [
+          {
+            "description": "Three-letter IATA airport code such as LHR; entity ids are rejected",
+            "in": "query",
+            "name": "airport",
+            "required": true,
+            "type": "string",
+            "x-example": "LHR"
+          },
+          {
+            "description": "Board direction",
+            "enum": [
+              "arrivals",
+              "departures"
+            ],
+            "in": "query",
+            "name": "direction",
+            "required": true,
+            "type": "string",
+            "x-example": "arrivals"
+          },
+          {
+            "description": "Market from skyscanner-markets; defaults to UK",
+            "in": "query",
+            "name": "market",
+            "type": "string",
+            "x-example": "UK"
+          },
+          {
+            "description": "Locale from skyscanner-locales; defaults to en-GB",
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en-GB"
+          },
+          {
+            "description": "Whether each row carries the flight-tracker link; defaults to true",
+            "in": "query",
+            "name": "include_flight_tracker_urls",
+            "type": "boolean",
+            "x-example": true
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/skyscanner.flightBoardResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get an airport's arrivals or departures board",
+        "tags": [
+          "skyscanner"
+        ]
+      }
+    },
+    "/skyscanner/flights/explore": {
+      "get": {
+        "description": "Returns Skyscanner's explore view from one origin: every country (destination omitted, the \"everywhere\" search) or every city of one country (destination set to a country entity id), each with the cheapest and direct indicative fare, whether direct flights exist, an image, the explore tabs (buckets) it appears in and, for cities, the standard hotel price. Dates may be anytime, a month or a day, one way or return. Prices are cached indicative fares, not live quotes; use the flight search for live fares.",
+        "operationId": "skyscanner-flights-explore",
+        "parameters": [
+          {
+            "description": "Origin entity id (city or airport) from autosuggest",
+            "in": "query",
+            "name": "origin",
+            "required": true,
+            "type": "string",
+            "x-example": "27544008"
+          },
+          {
+            "description": "Country entity id (autosuggest type country) to list its cities; omit for everywhere",
+            "in": "query",
+            "name": "destination",
+            "type": "string",
+            "x-example": "29475369"
+          },
+          {
+            "description": "anytime (default), a month YYYY-MM or a date YYYY-MM-DD",
+            "in": "query",
+            "name": "depart",
+            "type": "string",
+            "x-example": "2027-03"
+          },
+          {
+            "description": "Omit for one way; anytime, YYYY-MM or YYYY-MM-DD for a return trip",
+            "in": "query",
+            "name": "return",
+            "type": "string",
+            "x-example": "2027-03"
+          },
+          {
+            "description": "Adults 1-8; defaults to 1",
+            "in": "query",
+            "name": "adults",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Comma-separated child ages 0-17",
+            "in": "query",
+            "name": "child_ages",
+            "type": "string",
+            "x-example": "6"
+          },
+          {
+            "description": "Cabin class; defaults to economy",
+            "enum": [
+              "economy",
+              "premium_economy",
+              "business",
+              "first"
+            ],
+            "in": "query",
+            "name": "cabin_class",
+            "type": "string",
+            "x-example": "economy"
+          },
+          {
+            "description": "Return one explore tab, in its own order",
+            "enum": [
+              "CHEAPEST_FLIGHTS",
+              "DIRECT",
+              "POPULAR",
+              "UNDERRATED_DESTINATIONS",
+              "BEACH",
+              "ART_AND_CULTURE",
+              "GREAT_FOOD",
+              "OUTDOOR_ADVENTURES",
+              "NIGHTLIFE_AND_ENTERTAINMENT"
+            ],
+            "in": "query",
+            "name": "bucket",
+            "type": "string",
+            "x-example": "BEACH"
+          },
+          {
+            "description": "Market code; defaults to UK",
+            "in": "query",
+            "name": "market",
+            "type": "string",
+            "x-example": "UK"
+          },
+          {
+            "description": "Locale; defaults to en-GB",
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en-GB"
+          },
+          {
+            "description": "Currency code; defaults to GBP",
+            "in": "query",
+            "name": "currency",
+            "type": "string",
+            "x-example": "GBP"
+          },
+          {
+            "description": "Destinations to return, 1-100; defaults to 100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 50
+          },
+          {
+            "description": "Zero-based offset",
+            "in": "query",
+            "name": "offset",
+            "type": "integer",
+            "x-example": 0
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/skyscanner.exploreResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Explore Skyscanner destinations with indicative fares",
+        "tags": [
+          "skyscanner"
+        ]
+      }
+    },
+    "/skyscanner/flights/options": {
+      "get": {
+        "description": "Returns every closed value set the Skyscanner endpoints accept or return: cabin classes, bag filters, sorts, stops filters, emission levels, autosuggest place types, explore buckets and date formats, daily price groups, month price categories, explore price-calendar trip types, traveller and leg limits, and the default market, locale and currency. Markets, locales and currencies have their own live endpoints; airlines, alliances and layover airports are per search and come back in each flight search's filter_stats. No upstream call.",
+        "operationId": "skyscanner-flights-options",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/skyscanner.optionsResponseDoc"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the accepted Skyscanner values",
+        "tags": [
+          "skyscanner"
+        ]
+      }
+    },
+    "/skyscanner/flights/price-calendar": {
+      "get": {
+        "description": "Returns the cheapest indicative one-way fare for each day of about the next year on one route, as Skyscanner's date picker colours it, with the low/medium/high price group of each day, the group labels and the cheapest day. Takes sky ids (city codes such as LOND or airport codes such as LHR) from the autosuggest sky_id field; optionally narrow with from and to.",
+        "operationId": "skyscanner-flights-price-calendar",
+        "parameters": [
+          {
+            "description": "Origin sky id from autosuggest",
+            "in": "query",
+            "name": "origin",
+            "required": true,
+            "type": "string",
+            "x-example": "LOND"
+          },
+          {
+            "description": "Destination sky id from autosuggest",
+            "in": "query",
+            "name": "destination",
+            "required": true,
+            "type": "string",
+            "x-example": "NYCA"
+          },
+          {
+            "description": "First day YYYY-MM-DD",
+            "in": "query",
+            "name": "from",
+            "type": "string",
+            "x-example": "2027-01-01"
+          },
+          {
+            "description": "Last day YYYY-MM-DD",
+            "in": "query",
+            "name": "to",
+            "type": "string",
+            "x-example": "2027-01-31"
+          },
+          {
+            "description": "Market code; defaults to UK",
+            "in": "query",
+            "name": "market",
+            "type": "string",
+            "x-example": "UK"
+          },
+          {
+            "description": "Locale; defaults to en-GB",
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en-GB"
+          },
+          {
+            "description": "Currency code; defaults to GBP",
+            "in": "query",
+            "name": "currency",
+            "type": "string",
+            "x-example": "GBP"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/skyscanner.priceCalendarResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Skyscanner route's daily price calendar",
+        "tags": [
+          "skyscanner"
+        ]
+      }
+    },
+    "/skyscanner/flights/price-calendar/explore": {
+      "get": {
+        "description": "Returns the date picker's explore prices for one route: the cheapest indicative fare for each day of the calendar. A return trip (the default) is priced by departure day from the start date to the end of the following month; with fixed_departure the start date is the chosen departure and every return day for the next four weeks is priced; one_way prices every day from the start date to the end of the calendar (about a year out). Takes entity ids (city or airport) from autosuggest; direct_only prices direct flights only. Prices are cached indicative fares, not live quotes; days with no fare are absent, and an out-of-range start date or a country destination returns no days.",
+        "operationId": "skyscanner-flights-price-calendar-explore",
+        "parameters": [
+          {
+            "description": "Origin entity id from autosuggest",
+            "in": "query",
+            "name": "origin",
+            "required": true,
+            "type": "string",
+            "x-example": "27544008"
+          },
+          {
+            "description": "Destination entity id (city or airport) from autosuggest",
+            "in": "query",
+            "name": "destination",
+            "required": true,
+            "type": "string",
+            "x-example": "27537542"
+          },
+          {
+            "description": "First day YYYY-MM-DD; defaults to today; with fixed_departure the chosen departure date",
+            "in": "query",
+            "name": "start_date",
+            "type": "string",
+            "x-example": "2027-02-01"
+          },
+          {
+            "description": "return (default) or one_way",
+            "enum": [
+              "return",
+              "one_way"
+            ],
+            "in": "query",
+            "name": "trip_type",
+            "type": "string",
+            "x-example": "return"
+          },
+          {
+            "description": "Return trips only: price each return day for the departure on start_date",
+            "in": "query",
+            "name": "fixed_departure",
+            "type": "boolean",
+            "x-example": false
+          },
+          {
+            "description": "Price direct flights only",
+            "in": "query",
+            "name": "direct_only",
+            "type": "boolean",
+            "x-example": false
+          },
+          {
+            "description": "Market code; prices differ by market; defaults to UK",
+            "in": "query",
+            "name": "market",
+            "type": "string",
+            "x-example": "UK"
+          },
+          {
+            "description": "Currency code; defaults to GBP",
+            "in": "query",
+            "name": "currency",
+            "type": "string",
+            "x-example": "GBP"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/skyscanner.priceCalendarExploreResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Skyscanner route's return-trip or one-way fares by day",
+        "tags": [
+          "skyscanner"
+        ]
+      }
+    },
+    "/skyscanner/flights/price-calendar/months": {
+      "get": {
+        "description": "Returns the cheapest indicative fare for each month of about the next year on one route, with Skyscanner's month price category (lowest, low or unspecified). Takes entity ids (city or airport) from autosuggest; direct_only prices direct flights only.",
+        "operationId": "skyscanner-flights-price-calendar-months",
+        "parameters": [
+          {
+            "description": "Origin entity id from autosuggest",
+            "in": "query",
+            "name": "origin",
+            "required": true,
+            "type": "string",
+            "x-example": "27544008"
+          },
+          {
+            "description": "Destination entity id from autosuggest",
+            "in": "query",
+            "name": "destination",
+            "required": true,
+            "type": "string",
+            "x-example": "27537542"
+          },
+          {
+            "description": "Price direct flights only",
+            "in": "query",
+            "name": "direct_only",
+            "type": "boolean",
+            "x-example": false
+          },
+          {
+            "description": "Market code; defaults to UK",
+            "in": "query",
+            "name": "market",
+            "type": "string",
+            "x-example": "UK"
+          },
+          {
+            "description": "Locale; defaults to en-GB",
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en-GB"
+          },
+          {
+            "description": "Currency code; defaults to GBP",
+            "in": "query",
+            "name": "currency",
+            "type": "string",
+            "x-example": "GBP"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/skyscanner.monthCalendarResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Skyscanner route's cheapest fare per month",
+        "tags": [
+          "skyscanner"
+        ]
+      }
+    },
+    "/skyscanner/flights/search": {
+      "get": {
+        "description": "Runs one live Skyscanner flight search (one way, return or multi-city) and waits for it to complete, then returns the itineraries with price, legs, segments, carriers, emissions, fare policy and each agent's price and booking link, plus the search's filter_stats (duration range, cheapest price per stops value, airlines, alliances, searched airports and layover airports). Use entity ids from the autosuggest endpoint. The website's result filters (stops, airlines, alliances, duration, departure windows, layover airports and duration, greener choices) and sorts are applied to the complete result set. Bags is a server-side fare filter. A search takes about 3 to 15 seconds.",
+        "operationId": "skyscanner-flights-search",
+        "parameters": [
+          {
+            "description": "Origin entity id (city or airport) from autosuggest; required unless legs is set",
+            "in": "query",
+            "name": "origin",
+            "type": "string",
+            "x-example": "27544008"
+          },
+          {
+            "description": "Destination entity id; required unless legs is set",
+            "in": "query",
+            "name": "destination",
+            "type": "string",
+            "x-example": "27537542"
+          },
+          {
+            "description": "Outbound date YYYY-MM-DD; required unless legs is set",
+            "in": "query",
+            "name": "depart_date",
+            "type": "string",
+            "x-example": "2027-01-20"
+          },
+          {
+            "description": "Return date YYYY-MM-DD for a round trip",
+            "in": "query",
+            "name": "return_date",
+            "type": "string",
+            "x-example": "2027-01-27"
+          },
+          {
+            "description": "Multi-city legs: origin:destination:YYYY-MM-DD items joined by commas, 2-6 legs",
+            "in": "query",
+            "name": "legs",
+            "type": "string",
+            "x-example": "27544008:27539733:2027-03-10,27539733:27539793:2027-03-14"
+          },
+          {
+            "description": "Adults 1-8; defaults to 1",
+            "in": "query",
+            "name": "adults",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Comma-separated child ages 0-17, up to 8 children",
+            "in": "query",
+            "name": "child_ages",
+            "type": "string",
+            "x-example": "4,9"
+          },
+          {
+            "description": "Cabin class; defaults to economy",
+            "enum": [
+              "economy",
+              "premium_economy",
+              "business",
+              "first"
+            ],
+            "in": "query",
+            "name": "cabin_class",
+            "type": "string",
+            "x-example": "economy"
+          },
+          {
+            "description": "Also search airports near the origin",
+            "in": "query",
+            "name": "nearby_origin_airports",
+            "type": "boolean",
+            "x-example": false
+          },
+          {
+            "description": "Also search airports near the destination",
+            "in": "query",
+            "name": "nearby_destination_airports",
+            "type": "boolean",
+            "x-example": false
+          },
+          {
+            "description": "Only fares including these bags, comma-separated: cabin_bag, checked_bag",
+            "in": "query",
+            "name": "bags",
+            "type": "string",
+            "x-example": "checked_bag"
+          },
+          {
+            "description": "Market code from the markets endpoint; defaults to UK",
+            "in": "query",
+            "name": "market",
+            "type": "string",
+            "x-example": "UK"
+          },
+          {
+            "description": "Locale from the locales endpoint; defaults to en-GB",
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en-GB"
+          },
+          {
+            "description": "Currency code from the currencies endpoint; defaults to GBP",
+            "in": "query",
+            "name": "currency",
+            "type": "string",
+            "x-example": "GBP"
+          },
+          {
+            "description": "Result order; defaults to best",
+            "enum": [
+              "best",
+              "cheapest",
+              "fastest",
+              "departure_outbound_asc",
+              "departure_inbound_asc"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string",
+            "x-example": "cheapest"
+          },
+          {
+            "description": "Keep itineraries whose most-stops leg is one of, comma-separated: direct, one, two_plus",
+            "in": "query",
+            "name": "stops",
+            "type": "string",
+            "x-example": "direct,one"
+          },
+          {
+            "description": "Keep itineraries flown only by these carrier ids from filter_stats.carriers, comma-separated",
+            "in": "query",
+            "name": "airlines",
+            "type": "string",
+            "x-example": "-32090,-31799"
+          },
+          {
+            "description": "Keep itineraries whose every segment carrier is in these alliance ids from filter_stats.alliances",
+            "in": "query",
+            "name": "alliances",
+            "type": "string",
+            "x-example": "-31999"
+          },
+          {
+            "description": "Maximum minutes per leg",
+            "in": "query",
+            "name": "max_duration",
+            "type": "integer",
+            "x-example": 900
+          },
+          {
+            "description": "First-leg departure window HH:MM-HH:MM",
+            "in": "query",
+            "name": "outbound_departure",
+            "type": "string",
+            "x-example": "06:00-12:00"
+          },
+          {
+            "description": "Last-leg departure window HH:MM-HH:MM (return trips)",
+            "in": "query",
+            "name": "inbound_departure",
+            "type": "string",
+            "x-example": "12:00-23:59"
+          },
+          {
+            "description": "Allow connections only at these airport codes from filter_stats.layover_airports",
+            "in": "query",
+            "name": "layover_airports",
+            "type": "string",
+            "x-example": "AMS,DUB"
+          },
+          {
+            "description": "Maximum minutes per connection",
+            "in": "query",
+            "name": "max_layover",
+            "type": "integer",
+            "x-example": 180
+          },
+          {
+            "description": "Only itineraries with lower than typical CO2 emissions",
+            "in": "query",
+            "name": "greener_only",
+            "type": "boolean",
+            "x-example": false
+          },
+          {
+            "description": "Itineraries to return, 1-100; defaults to 20",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 20
+          },
+          {
+            "description": "Zero-based offset into the filtered, sorted itineraries",
+            "in": "query",
+            "name": "offset",
+            "type": "integer",
+            "x-example": 0
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/skyscanner.flightSearchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search live Skyscanner flight fares",
+        "tags": [
+          "skyscanner"
+        ]
+      }
+    },
+    "/skyscanner/flights/status": {
+      "get": {
+        "description": "Returns the live status of a flight number: the status value, scheduled, estimated and actual departure and arrival times with airport-local renderings, departure and arrival airports, terminals, boarding gate, arrival gate, check-in counter, baggage belt, aircraft type, codeshares, the operating flight number and the last update time. A flight number with no matching flight returns no_results with an empty list.",
+        "operationId": "skyscanner-flight-status",
+        "parameters": [
+          {
+            "description": "Airline designator plus flight number, such as BA287, BAW287 or LH400",
+            "in": "query",
+            "name": "flight_number",
+            "required": true,
+            "type": "string",
+            "x-example": "BA287"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/skyscanner.flightStatusResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Track a flight number",
+        "tags": [
+          "skyscanner"
+        ]
+      }
+    },
+    "/skyscanner/home-feed": {
+      "get": {
+        "description": "Returns the ordered promotional components Skyscanner's app home screen renders for one market: each component's type, placement id, priority, creative and tracking ids, and its raw content (navigation cards, hero, graphic promos) as published. The surface is editorial advertising content, not fare data.",
+        "operationId": "skyscanner-home-feed",
+        "parameters": [
+          {
+            "description": "Market from skyscanner-markets; defaults to UK",
+            "in": "query",
+            "name": "market",
+            "type": "string",
+            "x-example": "UK"
+          },
+          {
+            "description": "Locale from skyscanner-locales; defaults to en-GB",
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en-GB"
+          },
+          {
+            "description": "Currency from skyscanner-currencies; defaults to GBP",
+            "in": "query",
+            "name": "currency",
+            "type": "string",
+            "x-example": "GBP"
+          },
+          {
+            "description": "Optional three-letter city or airport code of the last origin searched",
+            "in": "query",
+            "name": "last_origin",
+            "type": "string",
+            "x-example": "LON"
+          },
+          {
+            "description": "Optional three-letter city or airport code of the last destination searched",
+            "in": "query",
+            "name": "last_destination",
+            "type": "string",
+            "x-example": "AMS"
+          },
+          {
+            "description": "Whether the feed may use personalisation; defaults to false",
+            "in": "query",
+            "name": "personalised",
+            "type": "boolean",
+            "x-example": false
+          },
+          {
+            "description": "Optional sponsored preview id from an upstream campaign: 1-64 letters, digits, dots, colons, underscores or hyphens",
+            "in": "query",
+            "name": "sponsored_preview_id",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/skyscanner.homeFeedResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the Skyscanner app home-feed components",
+        "tags": [
+          "skyscanner"
+        ]
+      }
+    },
+    "/skyscanner/hotels/autosuggest": {
+      "get": {
+        "description": "Returns Skyscanner's hotel destination suggestions for a text query: cities, districts, landmarks, airports and individual hotels, each with the entity_id the hotel search and price insights take, its type, hierarchy, coordinates and, for cities, popular points of interest. Every upstream field the typed place does not model is returned in the place's extras object.",
+        "operationId": "skyscanner-hotels-autosuggest",
+        "parameters": [
+          {
+            "description": "Destination text: a city, district, landmark, airport or hotel",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string",
+            "x-example": "london"
+          },
+          {
+            "description": "Market code from the markets endpoint; defaults to UK",
+            "in": "query",
+            "name": "market",
+            "type": "string",
+            "x-example": "UK"
+          },
+          {
+            "description": "Locale from the locales endpoint; defaults to en-GB",
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en-GB"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/skyscanner.hotelAutosuggestResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Look up Skyscanner hotel destinations",
+        "tags": [
+          "skyscanner"
+        ]
+      }
+    },
+    "/skyscanner/hotels/detail": {
+      "get": {
+        "description": "Returns one hotel's details as its Skyscanner page shows them: name, stars, accommodation type, description, photo gallery with categories and video, amenities by category, check-in and check-out times, policies, address and coordinates, distance from the centre, chain, review score with sub-ratings, AI review summary by topic, a highlighted review and review photos. Fields the typed record does not model are returned in the extras object.",
+        "operationId": "skyscanner-hotels-detail",
+        "parameters": [
+          {
+            "description": "Hotel id from the hotels search (hotels[].id) or a Hotel entity from autosuggest",
+            "in": "query",
+            "name": "hotel_id",
+            "required": true,
+            "type": "string",
+            "x-example": "153315038"
+          },
+          {
+            "description": "Market code; defaults to UK",
+            "in": "query",
+            "name": "market",
+            "type": "string",
+            "x-example": "UK"
+          },
+          {
+            "description": "Locale (description language); defaults to en-GB",
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en-GB"
+          },
+          {
+            "description": "Currency code; defaults to GBP",
+            "in": "query",
+            "name": "currency",
+            "type": "string",
+            "x-example": "GBP"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/skyscanner.hotelDetailsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Skyscanner hotel's details",
+        "tags": [
+          "skyscanner"
+        ]
+      }
+    },
+    "/skyscanner/hotels/nearby-pois": {
+      "get": {
+        "description": "Returns the places the Skyscanner hotel page lists around a hotel or any point: the top things to do (attractions ranked by score), the nearest transport stops and the nearest airports, each with its entity id, name, type, coordinates and distance from the point. Give a hotel id (its coordinates and city are read from the hotel content, as the page does) or latitude and longitude with a city id; scopes keeps a subset, and transport stops and airports need a city. Fields the typed records do not model, and the response header, are returned in extras objects.",
+        "operationId": "skyscanner-hotels-nearby-pois",
+        "parameters": [
+          {
+            "description": "Hotel id from the hotels search; give this or latitude and longitude",
+            "in": "query",
+            "name": "hotel_id",
+            "type": "string",
+            "x-example": "153315038"
+          },
+          {
+            "description": "Latitude -90 to 90 of the point, with longitude, instead of hotel_id",
+            "in": "query",
+            "name": "latitude",
+            "type": "number",
+            "x-example": 51.4945
+          },
+          {
+            "description": "Longitude -180 to 180 of the point, with latitude, instead of hotel_id",
+            "in": "query",
+            "name": "longitude",
+            "type": "number",
+            "x-example": -0.2277
+          },
+          {
+            "description": "City entity id the transportation and airport scopes require; read from the hotel when hotel_id is given",
+            "in": "query",
+            "name": "city_id",
+            "type": "string",
+            "x-example": "27544008"
+          },
+          {
+            "description": "Numeric entity id of a place to put first in the things-to-do list when it is not already there",
+            "in": "query",
+            "name": "poi_id",
+            "type": "string",
+            "x-example": "206569560"
+          },
+          {
+            "description": "Comma-separated scopes: poi, transportation, airport; defaults to all three, or poi alone when no city is known",
+            "in": "query",
+            "name": "scopes",
+            "type": "string",
+            "x-example": "poi,transportation,airport"
+          },
+          {
+            "description": "Locale of the place names; defaults to en-GB",
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en-GB"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/skyscanner.hotelNearbyPOIsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get places near a Skyscanner hotel",
+        "tags": [
+          "skyscanner"
+        ]
+      }
+    },
+    "/skyscanner/hotels/options": {
+      "get": {
+        "description": "Returns every closed value set the Skyscanner hotel endpoints accept: hotel sorts, price types, star ratings, guest-rating thresholds, confident (free cancellation, breakfast) and discount types, the per-search filter parameters with the response key that lists their values, the hotel price filter option keys, review sorts, ratings, guest types and filter types, price-insight entity types and price levels, guest and paging limits and the default market, locale and currency. No upstream call.",
+        "operationId": "skyscanner-hotels-options",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/skyscanner.hotelOptionsResponseDoc"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the accepted Skyscanner hotel values",
+        "tags": [
+          "skyscanner"
+        ]
+      }
+    },
+    "/skyscanner/hotels/price-insights": {
+      "get": {
+        "description": "Returns the hotel results page's price insight for a city, district, airport or hotel and dates: the typical nightly price band (20th and 80th percentile prices, outliers, median), the busiest-price month and, when a baseline nightly price is given, its price level (low, typical, high) and nearby stay dates with their median nightly price and the cheapest marked optimal. Fields the typed record does not model are returned in the extras object.",
+        "operationId": "skyscanner-hotels-price-insights",
+        "parameters": [
+          {
+            "description": "City, district, airport or hotel entity id",
+            "in": "query",
+            "name": "entity_id",
+            "required": true,
+            "type": "string",
+            "x-example": "27544008"
+          },
+          {
+            "description": "Entity type; defaults to City",
+            "enum": [
+              "City",
+              "District",
+              "Airport",
+              "Hotel"
+            ],
+            "in": "query",
+            "name": "entity_type",
+            "type": "string",
+            "x-example": "City"
+          },
+          {
+            "description": "Check-in date YYYY-MM-DD",
+            "in": "query",
+            "name": "checkin",
+            "required": true,
+            "type": "string",
+            "x-example": "2027-03-10"
+          },
+          {
+            "description": "Check-out date YYYY-MM-DD",
+            "in": "query",
+            "name": "checkout",
+            "required": true,
+            "type": "string",
+            "x-example": "2027-03-12"
+          },
+          {
+            "description": "Nightly price to judge; adds the price level and alternative dates",
+            "in": "query",
+            "name": "baseline_price",
+            "type": "number",
+            "x-example": 150
+          },
+          {
+            "description": "Market code; defaults to UK",
+            "in": "query",
+            "name": "market",
+            "type": "string",
+            "x-example": "UK"
+          },
+          {
+            "description": "Locale; defaults to en-GB",
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en-GB"
+          },
+          {
+            "description": "Currency code; defaults to GBP",
+            "in": "query",
+            "name": "currency",
+            "type": "string",
+            "x-example": "GBP"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/skyscanner.hotelPriceInsightsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Skyscanner hotel price insights and cheaper dates",
+        "tags": [
+          "skyscanner"
+        ]
+      }
+    },
+    "/skyscanner/hotels/prices": {
+      "get": {
+        "description": "Runs the hotel page's live rate search for one hotel, dates and guests and returns every partner's room offers: room name and type, price per night and total with taxes and fees, cancellation, meal and payment features, partner ranking and the deal link, grouped by partner too. The response also returns the room filters (room groups, bed types, family-friendly, cancellation, meal plan, providers) with their values and the cheapest stay total. Fields the typed offer and partner records do not model, and the polling status, session id and header, are returned in extras objects.",
+        "operationId": "skyscanner-hotels-prices",
+        "parameters": [
+          {
+            "description": "Hotel id from the hotels search (hotels[].id)",
+            "in": "query",
+            "name": "hotel_id",
+            "required": true,
+            "type": "string",
+            "x-example": "153315038"
+          },
+          {
+            "description": "Search destination entity id the hotel was found under; defaults to the hotel id",
+            "in": "query",
+            "name": "entity_id",
+            "type": "string",
+            "x-example": "27544008"
+          },
+          {
+            "description": "Check-in date YYYY-MM-DD",
+            "in": "query",
+            "name": "checkin",
+            "required": true,
+            "type": "string",
+            "x-example": "2027-03-10"
+          },
+          {
+            "description": "Check-out date YYYY-MM-DD",
+            "in": "query",
+            "name": "checkout",
+            "required": true,
+            "type": "string",
+            "x-example": "2027-03-12"
+          },
+          {
+            "description": "Adults 1-10; defaults to 2",
+            "in": "query",
+            "name": "adults",
+            "type": "integer",
+            "x-example": 2
+          },
+          {
+            "description": "Rooms 1-10; defaults to 1",
+            "in": "query",
+            "name": "rooms",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Comma-separated ages 0-17 of up to 5 children",
+            "in": "query",
+            "name": "child_ages",
+            "type": "string",
+            "x-example": "6"
+          },
+          {
+            "description": "Market code; defaults to UK",
+            "in": "query",
+            "name": "market",
+            "type": "string",
+            "x-example": "UK"
+          },
+          {
+            "description": "Locale; defaults to en-GB",
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en-GB"
+          },
+          {
+            "description": "Currency code; defaults to GBP",
+            "in": "query",
+            "name": "currency",
+            "type": "string",
+            "x-example": "GBP"
+          },
+          {
+            "description": "Price per night or for the whole stay; defaults to per_night",
+            "enum": [
+              "per_night",
+              "total"
+            ],
+            "in": "query",
+            "name": "price_type",
+            "type": "string",
+            "x-example": "per_night"
+          },
+          {
+            "description": "Provider ids from the OPTION_KEY_PROVIDER filter, comma-separated",
+            "in": "query",
+            "name": "providers",
+            "type": "string",
+            "x-example": "h_xp"
+          },
+          {
+            "description": "Room groups from the OPTION_KEY_ROOM_TYPE_GROUP filter, comma-separated",
+            "in": "query",
+            "name": "room_types",
+            "type": "string",
+            "x-example": "twin_room"
+          },
+          {
+            "description": "Bed types from the OPTION_KEY_BED_TYPE filter, comma-separated",
+            "in": "query",
+            "name": "bed_types",
+            "type": "string",
+            "x-example": "bed_type_double"
+          },
+          {
+            "description": "Meal plans from the OPTION_KEY_MEAL_PLAN filter, comma-separated",
+            "in": "query",
+            "name": "meal_plans",
+            "type": "string",
+            "x-example": "breakfast_included"
+          },
+          {
+            "description": "Only rates with free cancellation",
+            "in": "query",
+            "name": "free_cancellation",
+            "type": "boolean",
+            "x-example": false
+          },
+          {
+            "description": "Only family-friendly rooms",
+            "in": "query",
+            "name": "family_friendly",
+            "type": "boolean",
+            "x-example": false
+          },
+          {
+            "description": "Minimum stay-total price",
+            "in": "query",
+            "name": "price_min",
+            "type": "number",
+            "x-example": 0
+          },
+          {
+            "description": "Maximum stay-total price",
+            "in": "query",
+            "name": "price_max",
+            "type": "number",
+            "x-example": 300
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/skyscanner.hotelPricesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Skyscanner hotel's room prices from every partner",
+        "tags": [
+          "skyscanner"
+        ]
+      }
+    },
+    "/skyscanner/hotels/reviews": {
+      "get": {
+        "description": "Returns one page of a hotel's guest reviews with the reviewer's traveller type, rating, title, text (translated to the locale when needed), stay and review dates, provider, photos and owner replies, plus the review counts and the filter groups (traveller rating, language, traveller type, provider, topic tags) with counts and the sort options. Every review field the typed record does not model (reviewer names and handles included) is returned in the review's extras object.",
+        "operationId": "skyscanner-hotels-reviews",
+        "parameters": [
+          {
+            "description": "Hotel id from the hotels search (hotels[].id)",
+            "in": "query",
+            "name": "hotel_id",
+            "required": true,
+            "type": "string",
+            "x-example": "153315038"
+          },
+          {
+            "description": "Locale reviews are shown in; defaults to en-GB",
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en-GB"
+          },
+          {
+            "description": "Review order; defaults to recommended",
+            "enum": [
+              "recommended",
+              "rating_desc",
+              "rating_asc",
+              "most_recent"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string",
+            "x-example": "most_recent"
+          },
+          {
+            "description": "Traveller rating",
+            "enum": [
+              "rating_excellent",
+              "rating_good",
+              "rating_average",
+              "rating_below_average"
+            ],
+            "in": "query",
+            "name": "rating",
+            "type": "string",
+            "x-example": "rating_excellent"
+          },
+          {
+            "description": "Original review language from the FILTER_TYPE_LOCALE group",
+            "in": "query",
+            "name": "language",
+            "type": "string",
+            "x-example": "fr-FR"
+          },
+          {
+            "description": "Traveller type",
+            "enum": [
+              "family",
+              "couple",
+              "business",
+              "solo",
+              "group",
+              "other"
+            ],
+            "in": "query",
+            "name": "guest_type",
+            "type": "string",
+            "x-example": "family"
+          },
+          {
+            "description": "Provider id from the FILTER_TYPE_DATA_SOURCE group",
+            "in": "query",
+            "name": "source",
+            "type": "string",
+            "x-example": "h_xp"
+          },
+          {
+            "description": "Topic tag from the FILTER_TYPE_TAG group",
+            "in": "query",
+            "name": "tag",
+            "type": "string",
+            "x-example": "with_images"
+          },
+          {
+            "description": "Reviews per page, 1-50; defaults to 10",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 10
+          },
+          {
+            "description": "Zero-based offset",
+            "in": "query",
+            "name": "offset",
+            "type": "integer",
+            "x-example": 0
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/skyscanner.hotelReviewsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Skyscanner hotel's guest reviews",
+        "tags": [
+          "skyscanner"
+        ]
+      }
+    },
+    "/skyscanner/hotels/search": {
+      "get": {
+        "description": "Runs one live Skyscanner hotel search for a destination, dates and guests and waits for it to complete, then returns one page of hotels with stars, accommodation type, cheapest per-night and total price, review summary, images, location, distance, AI review summary, price band and every partner's offer with its deal link. The response also returns the search's filters (every option with its hotel count: accommodation types, amenities, meal plans, guest types, room types, chains, neighbourhoods, providers, labels, price ranges), sorts, neighbourhoods, points of interest, partners and map markers. Filters and sort are applied upstream, the way the website applies them. A search takes about 3 to 10 seconds. Fields the typed hotel, offer and partner records do not model, and the search's status, session token and header, are returned in extras objects.",
+        "operationId": "skyscanner-hotels-search",
+        "parameters": [
+          {
+            "description": "Destination entity id from the hotels autosuggest endpoint (city, district, landmark, airport or hotel)",
+            "in": "query",
+            "name": "entity_id",
+            "required": true,
+            "type": "string",
+            "x-example": "27544008"
+          },
+          {
+            "description": "Check-in date YYYY-MM-DD",
+            "in": "query",
+            "name": "checkin",
+            "required": true,
+            "type": "string",
+            "x-example": "2027-03-10"
+          },
+          {
+            "description": "Check-out date YYYY-MM-DD after checkin and within a year",
+            "in": "query",
+            "name": "checkout",
+            "required": true,
+            "type": "string",
+            "x-example": "2027-03-12"
+          },
+          {
+            "description": "Adults 1-10; defaults to 2",
+            "in": "query",
+            "name": "adults",
+            "type": "integer",
+            "x-example": 2
+          },
+          {
+            "description": "Rooms 1-10, not more than adults; defaults to 1",
+            "in": "query",
+            "name": "rooms",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Comma-separated ages 0-17 of up to 5 children",
+            "in": "query",
+            "name": "child_ages",
+            "type": "string",
+            "x-example": "4,9"
+          },
+          {
+            "description": "Market code; defaults to UK",
+            "in": "query",
+            "name": "market",
+            "type": "string",
+            "x-example": "UK"
+          },
+          {
+            "description": "Locale; defaults to en-GB",
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en-GB"
+          },
+          {
+            "description": "Currency code; defaults to GBP",
+            "in": "query",
+            "name": "currency",
+            "type": "string",
+            "x-example": "GBP"
+          },
+          {
+            "description": "Result order; defaults to best",
+            "enum": [
+              "best",
+              "price_asc",
+              "price_desc",
+              "distance",
+              "guest_rating",
+              "stars_desc",
+              "stars_asc"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string",
+            "x-example": "price_asc"
+          },
+          {
+            "description": "Price shown per night or for the whole stay; defaults to per_night",
+            "enum": [
+              "per_night",
+              "total"
+            ],
+            "in": "query",
+            "name": "price_type",
+            "type": "string",
+            "x-example": "per_night"
+          },
+          {
+            "description": "Star ratings to keep, comma-separated 0-5 (0 is unrated)",
+            "in": "query",
+            "name": "stars",
+            "type": "string",
+            "x-example": "4,5"
+          },
+          {
+            "description": "Minimum traveller score",
+            "enum": [
+              "3",
+              "3.5",
+              "4",
+              "4.5",
+              "5"
+            ],
+            "in": "query",
+            "name": "guest_rating",
+            "type": "string",
+            "x-example": "4"
+          },
+          {
+            "description": "Minimum stay-total price in the requested currency",
+            "in": "query",
+            "name": "price_min",
+            "type": "number",
+            "x-example": 0
+          },
+          {
+            "description": "Maximum stay-total price in the requested currency",
+            "in": "query",
+            "name": "price_max",
+            "type": "number",
+            "x-example": 400
+          },
+          {
+            "description": "Only rates with free cancellation",
+            "in": "query",
+            "name": "free_cancellation",
+            "type": "boolean",
+            "x-example": true
+          },
+          {
+            "description": "Only rates with breakfast included",
+            "in": "query",
+            "name": "breakfast_included",
+            "type": "boolean",
+            "x-example": false
+          },
+          {
+            "description": "Values from filters.accommodationTypeFilter, comma-separated",
+            "in": "query",
+            "name": "accommodation_types",
+            "type": "string",
+            "x-example": "accom_type_hotels"
+          },
+          {
+            "description": "Values from filters.amenitiesFilter, comma-separated",
+            "in": "query",
+            "name": "amenities",
+            "type": "string",
+            "x-example": "hotel_amenity_pool"
+          },
+          {
+            "description": "Values from filters.mealPlanFilter, comma-separated",
+            "in": "query",
+            "name": "meal_plans",
+            "type": "string",
+            "x-example": "breakfast_included"
+          },
+          {
+            "description": "Values from filters.guestTypeFilter, comma-separated",
+            "in": "query",
+            "name": "guest_types",
+            "type": "string",
+            "x-example": "guest_type_family"
+          },
+          {
+            "description": "Values from filters.roomTypeFilter, comma-separated",
+            "in": "query",
+            "name": "room_types",
+            "type": "string",
+            "x-example": "room_type_family_room"
+          },
+          {
+            "description": "Chain ids from filters.chainFilter, comma-separated",
+            "in": "query",
+            "name": "chains",
+            "type": "string",
+            "x-example": "90718422"
+          },
+          {
+            "description": "Neighbourhood ids from filters.districtFilter, comma-separated",
+            "in": "query",
+            "name": "districts",
+            "type": "string",
+            "x-example": "27562650"
+          },
+          {
+            "description": "Provider ids from filters.partnerFilter, comma-separated",
+            "in": "query",
+            "name": "partners",
+            "type": "string",
+            "x-example": "h_xp"
+          },
+          {
+            "description": "Values from filters.hotelLabelFilter, comma-separated",
+            "in": "query",
+            "name": "labels",
+            "type": "string",
+            "x-example": "label_key_near_city_center"
+          },
+          {
+            "description": "Only hotels with discounts",
+            "in": "query",
+            "name": "discounts_only",
+            "type": "boolean",
+            "x-example": false
+          },
+          {
+            "description": "Hotels per page, 1-50; defaults to 20",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 20
+          },
+          {
+            "description": "Zero-based offset",
+            "in": "query",
+            "name": "offset",
+            "type": "integer",
+            "x-example": 0
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/skyscanner.hotelSearchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Skyscanner hotels with live prices",
+        "tags": [
+          "skyscanner"
+        ]
+      }
+    },
+    "/skyscanner/locales": {
+      "get": {
+        "description": "Returns every Skyscanner site locale with its native name, default currency, script, right-to-left flag, web and app support and fallback locales. Use a code as the locale parameter of the other Skyscanner endpoints.",
+        "operationId": "skyscanner-locales",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/skyscanner.localesResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Skyscanner locales",
+        "tags": [
+          "skyscanner"
+        ]
+      }
+    },
+    "/skyscanner/markets": {
+      "get": {
+        "description": "Returns every Skyscanner market (the country a search is priced for) with its code, translated and native name, default currency and locale, secondary locales, site domain, dialling code and distance unit. Use a code as the market parameter of the other Skyscanner endpoints.",
+        "operationId": "skyscanner-markets",
+        "parameters": [
+          {
+            "description": "Locale for the translated names; defaults to en-GB",
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en-GB"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/skyscanner.marketsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Skyscanner markets",
+        "tags": [
+          "skyscanner"
+        ]
+      }
+    },
+    "/skyscanner/place-entities": {
+      "get": {
+        "description": "Resolves numeric entity ids from Skyscanner place autosuggest to their canonical and alternate names in the requested locale, plus the entity type and country code. Ids that do not exist are omitted from the result; the request returns the total found.",
+        "operationId": "skyscanner-place-entities",
+        "parameters": [
+          {
+            "description": "Comma-separated entity ids from skyscanner-places-autosuggest, up to 50",
+            "in": "query",
+            "name": "entity_ids",
+            "required": true,
+            "type": "string",
+            "x-example": "27544008,95565050"
+          },
+          {
+            "description": "Locale for the returned names, from skyscanner-locales; defaults to en-GB",
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en-GB"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/skyscanner.placeEntitiesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Resolve Skyscanner place entity ids",
+        "tags": [
+          "skyscanner"
+        ]
+      }
+    },
+    "/skyscanner/places/autosuggest": {
+      "get": {
+        "description": "Returns Skyscanner's ranked place suggestions for a text query: airports, cities, countries and general places (towns or landmarks mapped to their nearest airport), each with the numeric entity_id the flight search, explore and month-calendar endpoints take, the sky_id the daily price calendar takes, IATA code, city, country, coordinates and the nearest airport for general places.",
+        "operationId": "skyscanner-places-autosuggest",
+        "parameters": [
+          {
+            "description": "Place text: a city, airport, airport code or country",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string",
+            "x-example": "london"
+          },
+          {
+            "description": "Rank results the way the destination box does; default false ranks like the origin box",
+            "in": "query",
+            "name": "destination",
+            "type": "boolean",
+            "x-example": false
+          },
+          {
+            "description": "Only cities and airports (drops countries and general places)",
+            "in": "query",
+            "name": "cities_airports_only",
+            "type": "boolean",
+            "x-example": false
+          },
+          {
+            "description": "Market code from the markets endpoint; defaults to UK",
+            "in": "query",
+            "name": "market",
+            "type": "string",
+            "x-example": "UK"
+          },
+          {
+            "description": "Locale from the locales endpoint; defaults to en-GB",
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en-GB"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/skyscanner.autosuggestResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Look up Skyscanner airports, cities and countries",
+        "tags": [
+          "skyscanner"
+        ]
+      }
+    },
+    "/skyscanner/savings-generator/destinations": {
+      "get": {
+        "description": "Returns the destination choices the public widget offers for one origin and travel month. Locale defaults to UK English.",
+        "operationId": "skyscanner-savings-generator-destinations",
+        "parameters": [
+          {
+            "description": "Three-letter origin key from skyscanner-savings-generator-origins",
+            "in": "query",
+            "name": "origin",
+            "required": true,
+            "type": "string",
+            "x-example": "LON"
+          },
+          {
+            "description": "Zero-based month key from skyscanner-savings-generator-months",
+            "enum": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10",
+              "11"
+            ],
+            "in": "query",
+            "name": "month",
+            "required": true,
+            "type": "string",
+            "x-example": "0"
+          },
+          {
+            "description": "Option-label locale from skyscanner-savings-generator-settings; defaults to en-GB",
+            "enum": [
+              "en-US",
+              "fr-FR",
+              "nl-NL",
+              "de-DE",
+              "es-ES",
+              "it-IT",
+              "ar-AE",
+              "en-GB",
+              "en-CA",
+              "en-AU",
+              "ko-KR",
+              "en-SG",
+              "en-IN"
+            ],
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en-GB"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/skyscanner.savingsGeneratorDestinationsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Savings Generator destinations",
+        "tags": [
+          "skyscanner"
+        ]
+      }
+    },
+    "/skyscanner/savings-generator/insights": {
+      "get": {
+        "description": "Returns Skyscanner's public average-price, booking-time, weekly-change and alternative-destination JSON for an origin, destination and month. Preserves the source currencySymbol field exactly as returned.",
+        "operationId": "skyscanner-savings-generator-insights",
+        "parameters": [
+          {
+            "description": "Three-letter origin key from skyscanner-savings-generator-origins",
+            "in": "query",
+            "name": "origin",
+            "required": true,
+            "type": "string",
+            "x-example": "LON"
+          },
+          {
+            "description": "Three-letter destination code from skyscanner-savings-generator-destinations; use the code before $$ in its key",
+            "in": "query",
+            "name": "destination",
+            "required": true,
+            "type": "string",
+            "x-example": "AMS"
+          },
+          {
+            "description": "Zero-based month key from skyscanner-savings-generator-months",
+            "enum": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10",
+              "11"
+            ],
+            "in": "query",
+            "name": "month",
+            "required": true,
+            "type": "string",
+            "x-example": "0"
+          },
+          {
+            "description": "Locale from skyscanner-savings-generator-settings; defaults to en-GB",
+            "enum": [
+              "en-US",
+              "fr-FR",
+              "nl-NL",
+              "de-DE",
+              "es-ES",
+              "it-IT",
+              "ar-AE",
+              "en-GB",
+              "en-CA",
+              "en-AU",
+              "ko-KR",
+              "en-SG",
+              "en-IN"
+            ],
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en-GB"
+          },
+          {
+            "description": "Currency from skyscanner-savings-generator-settings; defaults to GBP",
+            "enum": [
+              "GBP",
+              "USD",
+              "EUR",
+              "SAR",
+              "CAD",
+              "AED",
+              "KRW",
+              "SGD",
+              "INR",
+              "AUD"
+            ],
+            "in": "query",
+            "name": "currency",
+            "type": "string",
+            "x-example": "GBP"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/skyscanner.savingsGeneratorInsightsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Savings Generator route insights",
+        "tags": [
+          "skyscanner"
+        ]
+      }
+    },
+    "/skyscanner/savings-generator/months": {
+      "get": {
+        "description": "Returns the public Savings Generator's travel-month choices as source {key,value} objects. Defaults to UK English and GBP display context.",
+        "operationId": "skyscanner-savings-generator-months",
+        "parameters": [
+          {
+            "description": "Option-label locale from skyscanner-savings-generator-settings; defaults to en-GB",
+            "enum": [
+              "en-US",
+              "fr-FR",
+              "nl-NL",
+              "de-DE",
+              "es-ES",
+              "it-IT",
+              "ar-AE",
+              "en-GB",
+              "en-CA",
+              "en-AU",
+              "ko-KR",
+              "en-SG",
+              "en-IN"
+            ],
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en-GB"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/skyscanner.savingsGeneratorOptionsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Savings Generator travel months",
+        "tags": [
+          "skyscanner"
+        ]
+      }
+    },
+    "/skyscanner/savings-generator/origins": {
+      "get": {
+        "description": "Returns the public Savings Generator's origin choices as source {key,value} objects. Defaults to UK English and GBP display context.",
+        "operationId": "skyscanner-savings-generator-origins",
+        "parameters": [
+          {
+            "description": "Option-label locale from skyscanner-savings-generator-settings; defaults to en-GB",
+            "enum": [
+              "en-US",
+              "fr-FR",
+              "nl-NL",
+              "de-DE",
+              "es-ES",
+              "it-IT",
+              "ar-AE",
+              "en-GB",
+              "en-CA",
+              "en-AU",
+              "ko-KR",
+              "en-SG",
+              "en-IN"
+            ],
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en-GB"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/skyscanner.savingsGeneratorOptionsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Savings Generator origin choices",
+        "tags": [
+          "skyscanner"
+        ]
+      }
+    },
+    "/skyscanner/savings-generator/settings": {
+      "get": {
+        "description": "Returns the public widget's supported locales (en-US, fr-FR, nl-NL, de-DE, es-ES, it-IT, ar-AE, en-GB, en-CA, en-AU, ko-KR, en-SG, en-IN) and currencies (GBP, USD, EUR, SAR, CAD, AED, KRW, SGD, INR, AUD).",
+        "operationId": "skyscanner-savings-generator-settings",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/skyscanner.savingsGeneratorSettingsResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Savings Generator language and currency choices",
+        "tags": [
+          "skyscanner"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "skyscanner"
+    }
+  ]
+}

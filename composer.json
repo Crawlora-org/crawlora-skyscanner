@@ -1,0 +1,45 @@
+{
+  "name": "crawlora/skyscanner",
+  "description": "PHP client for Crawlora's hosted Skyscanner API. Access flight and hotel search, flight status, price calendars, car hire, and market settings.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "skyscanner",
+    "skyscanner-api",
+    "skyscanner-scraper",
+    "skyscanner-data",
+    "skyscanner-flight-hotel-search",
+    "skyscanner-flight-status",
+    "skyscanner-price-calendars",
+    "skyscanner-car-hire",
+    "skyscanner-market-settings"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Skyscanner\\": "php/src/Crawlora/Skyscanner/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Skyscanner\\Tests\\": "php/tests/"
+    }
+  },
+  "scripts": {
+    "test": "php php/tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=skyscanner-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-skyscanner",
+    "docs": "https://github.com/Crawlora-org/crawlora-skyscanner/blob/main/php/README.md"
+  }
+}
